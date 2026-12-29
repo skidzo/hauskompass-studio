@@ -1,5 +1,13 @@
 # Current State
 
+## Development environment · 2026-12-29
+
+Use Node 24.15 or a newer patch of Node 24 LTS. The supported runtime ranges
+are recorded in `package.json`. Install the lockfile with `npm ci`, then run
+`npm test -- --run`, `npm run validate:metadata` and `npm run build`.
+The map tests cover binding imports and panel behavior. Check interactive
+WebGL rendering separately before distribution.
+
 Last reviewed: 2026-05-16.
 
 Update 2026-05-18: The Eiermann seed model now includes Kurt Grunow's

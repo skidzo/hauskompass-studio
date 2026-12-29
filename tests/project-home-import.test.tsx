@@ -297,8 +297,10 @@ describe('ProjectHome renovation imports', () => {
       />,
     );
 
-    const grid = container.querySelector('.ph-project-grid');
-    expect(grid).toHaveStyle({ maxHeight: '48rem' });
+    const grid = container.querySelector<HTMLElement>('.ph-project-grid');
+    // Check both the scalable declaration and its computed size in jsdom.
+    expect(grid?.style.maxHeight).toBe('48rem');
+    expect(grid).toHaveStyle('max-height: 768px');
 
     const workshopCard = await screen.findByRole('button', { name: /Repariertes Workshop-Backup/i });
     const renovationCard = screen.getByRole('button', { name: /Altes Renovierungsprojekt/i });

@@ -30,6 +30,7 @@ import { loadWorkshopSpatialScene } from '@/features/workshop/spatial/workshopSp
 import type { StudioFeatureCollection } from '@/lib/studio-core/spatial-rendering/types';
 import type { StyleSpecification } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { MapGeoJSONFeature, MapMouseEvent, MapRef } from 'react-map-gl/maplibre';
 import Map, { Layer, Marker, NavigationControl, Popup, ScaleControl, Source } from 'react-map-gl/maplibre';
@@ -228,6 +229,7 @@ export function WorkshopMapPanel({
                     zoom: 16.2,
                 }}
                 mapStyle={MAP_STYLE}
+                workerUrl={workerUrl}
                 style={{ width: '100%', height: '100%' }}
                 interactiveLayerIds={['zone-fill']}
                 onClick={handleClick}

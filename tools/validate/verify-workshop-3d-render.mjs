@@ -131,8 +131,22 @@ async function main() {
         await send('Runtime.enable');
         await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
         await send('Page.navigate', { url: APP_URL });
-        await waitForTrue(send, `!!document.querySelector('.ph-project-card-builtin')`, 'project home');
-        await send('Runtime.evaluate', { expression: `document.querySelector('.ph-project-card-builtin')?.click()` });
+        await waitForTrue(send, `!!document.querySelector('.ph-quickstart-btn')`, 'project home');
+        const builtin = await send('Runtime.evaluate', {
+            expression: `!!document.querySelector('.ph-project-card-builtin')`,
+        });
+        const hasBuiltin = builtin.result?.result?.value === true;
+        if (hasBuiltin) {
+            await send('Runtime.evaluate', { expression: `document.querySelector('.ph-project-card-builtin').click()` });
+        } else {
+            // A clean checkout has no project data. Use the temporary browser profile.
+            await send('Runtime.evaluate', { expression: `document.querySelector('.ph-quickstart-btn').click()` });
+            await waitForTrue(send, `!!document.querySelector('#qs-name')`, 'workshop name');
+            await send('Runtime.evaluate', { expression: `document.querySelector('#qs-name').focus()` });
+            await send('Input.insertText', { text: 'Synthetic 3D workshop' });
+            await waitForTrue(send, `!!document.querySelector('.qs-btn-primary:enabled')`, 'workshop creation');
+            await send('Runtime.evaluate', { expression: `document.querySelector('.qs-btn-primary').click()` });
+        }
         await waitForTrue(send, `!!document.querySelector('button[data-label="3D"]')`, 'Workshop 3D nav button');
         await send('Runtime.evaluate', { expression: `document.querySelector('button[data-label="3D"]')?.click()` });
         await waitForTrue(send, `!!document.querySelector('.ws-3d-canvas canvas')`, 'Workshop 3D canvas');
@@ -150,6 +164,7 @@ async function main() {
 
         console.log(JSON.stringify({
             appUrl: APP_URL,
+            project: hasBuiltin ? 'built-in' : 'synthetic',
             desktop,
             mobile,
             screenshots: {

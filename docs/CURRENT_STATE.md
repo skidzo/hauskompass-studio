@@ -1,5 +1,21 @@
 # Current State
 
+## Development environment · 2026-12-29
+
+Use Node 24.15 or a newer patch of Node 24 LTS. The supported runtime ranges
+are recorded in `package.json`. Install the lockfile with `npm ci`, then run
+`npm test -- --run`, `npm run validate:metadata` and `npm run build`.
+The map tests cover binding imports and panel behavior. CI runs these checks
+and the build on Node 24. For a local WebGL smoke test, start `npm run dev`
+and run `npm run verify:workshop-3d` in another terminal with Chromium available.
+Set `CHROME_BIN` or `APP_URL` for a custom browser path or local server.
+The check uses a temporary browser profile and creates a synthetic workshop
+when no built-in project is available. It checks desktop and mobile canvases.
+After the production build, run `node scripts/verify-map-worker.mjs` to
+check that the client references the worker shipped by the installed version
+of MapLibre. CI runs this check after each build. Check interactive rendering
+separately before distribution.
+
 Last reviewed: 2026-05-16.
 
 Update 2026-05-18: The Eiermann seed model now includes Kurt Grunow's

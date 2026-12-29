@@ -1,3 +1,16 @@
+## 2026-12-29
+
+- Aktualisiert die Kartenbibliotheken, das Build-System und die Testumgebung.
+  Ein zusätzlicher Test lädt die Kartenkomponenten ohne externe Kachelabfragen.
+  Die ungenutzte direkte Zod-Abhängigkeit entfällt.
+- CI prüft die Tests, Metadaten und den Build mit Node 24.
+  Der lokale 3D-Test funktioniert auch mit einem frisch ausgecheckten Projekt
+  ohne mitgelieferte Workshop-Daten.
+- Beide Kartenansichten laden den mitgelieferten MapLibre-Worker aus dem
+  Build. Ein Test prüft die Datei und ihren Verweis im ausgelieferten Code.
+
+## Earlier changes
+
 - added radius-based bulk building selection to the LoD2 import wizard (step 3): a radius bar (50–1000 m) lets users add all surrounding buildings at once as unnamed context geometry; only the nearest building gets a default name "Hauptgebäude"; the naming panel now separates the single named main building (editable input) from all unnamed context buildings (compact italic hint line)
 - Design-Überarbeitung „Werkzeug": semantisches Farbsystem (`empty`-Zonen von Alarm-Rot `#ef5350` auf ruhiges Slate-Grau `#94a3b8`), erweitertes Token-System in `:root` (Typografie-Skala, Abstands-Skala, Status-Tokens, Button-Tokens), Nav-Rail auf 64px mit sichtbaren Micro-Labels unter Icons, Section-Headings im ZoneDetail von ALL-CAPS auf Sentence Case, globales 3-Ebenen-Button-System (`.btn-primary`/`.btn-secondary`/`.btn-ghost`) als normierte Grundsprache für alle Feature-Areas, ZoneList-Karte konsolidiert (Redundanz-Status entfernt, `ws-zone-empty-label` ersetzt `ws-zone-doc-level`-Zeile), NamedEntityFields/ZoneCreate/ZoneEdit auf Design-Tokens umgestellt; 252/252 Vitest grün
 - implemented Zone-Management im Workshop: Nutzer können nun Zonen anlegen (inline im Zonenpanel, „+ Neue Zone"-Button mit sofortigem NamedEntityFields-Formular), vorhandene Zonen bearbeiten (Inline-Edit-Modus im ZoneDetailPanel für Name, Beschreibung, Priorität, Sensitivität) und löschen (mit Asset-Guard-Warnung und Bestätigungsschritt); `saveZone`/`deleteZone` in workshopDb; shared `NamedEntityFields`-Komponente (src/lib/studio-core/forms/) für maximale Wiederverwendung in künftigen Renovation-Raumformularen; 252/252 Vitest-Tests grün

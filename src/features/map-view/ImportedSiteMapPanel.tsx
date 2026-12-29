@@ -4,6 +4,7 @@ import type { ImportedProject, Lod2Candidate } from '@/features/project-store/ty
 import type { Feature } from 'geojson';
 import type { StyleSpecification } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Map, { Marker, NavigationControl, ScaleControl } from 'react-map-gl/maplibre';
 
@@ -547,6 +548,7 @@ export function ImportedSiteMapPanel({
                     ref={mapRef}
                     initialViewState={initialViewState}
                     mapStyle={MAP_STYLE}
+                    workerUrl={workerUrl}
                     style={{ width: '100%', height: '100%', cursor }}
                     interactiveLayerIds={['buildings-fill']}
                     onClick={handleMapClick}

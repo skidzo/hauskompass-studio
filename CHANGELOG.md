@@ -3,6 +3,11 @@
 - Aktualisiert die Kartenbibliotheken, das Build-System und die Testumgebung.
   Ein zusätzlicher Test lädt die Kartenkomponenten ohne externe Kachelabfragen.
   Die ungenutzte direkte Zod-Abhängigkeit entfällt.
+- CI prüft die Tests, Metadaten und den Build mit Node 24.
+  Der lokale 3D-Test funktioniert auch mit einem frisch ausgecheckten Projekt
+  ohne mitgelieferte Workshop-Daten.
+- Beide Kartenansichten laden den mitgelieferten MapLibre-Worker aus dem
+  Build. Ein Test prüft die Datei und ihren Verweis im ausgelieferten Code.
 
 ## Earlier changes
 
